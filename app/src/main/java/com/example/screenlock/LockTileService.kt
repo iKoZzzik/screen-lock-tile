@@ -2,6 +2,7 @@ package com.example.screenlock
 
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
+import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings

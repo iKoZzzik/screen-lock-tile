@@ -130,7 +130,7 @@ class MainActivity : Activity() {
     private fun makeButton(label: String, color: Int, onClick: () -> Unit): Button =
         Button(this).apply {
             text = label
-            allCaps = false
+            setAllCaps(false)
             textSize = 15f
             setTextColor(Color.WHITE)
             setPadding(dp(20), dp(14), dp(20), dp(14))
@@ -185,10 +185,10 @@ class MainActivity : Activity() {
             Executors.newSingleThreadExecutor()
         ) { status ->
             val message = when (status) {
-                StatusBarManager.TILE_STATUS_REQUESTED -> "Диалог открыт: подтвердите добавление"
-                StatusBarManager.TILE_STATUS_ALREADY_ADDED -> "Плитка уже в шторке"
-                StatusBarManager.TILE_STATUS_FAILED -> "Не удалось добавить плитку"
-                else -> "Плитку добавить нельзя"
+                StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED -> "Плитка добавлена в шторку"
+                StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED -> "Плитка уже в шторке"
+                StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_NOT_ADDED -> "Плитку не добавили"
+                else -> "Не удалось добавить плитку"
             }
             runOnUiThread {
                 Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
